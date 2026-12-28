@@ -90,7 +90,7 @@ const DARE=(m=>m?+m[1]/10:0)(/[?&]b=(\d{2,4})\b/.exec(location.search));let READ
 function words(){document.documentElement.lang=LANG;document.title=T.title;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);document.querySelectorAll("#todo b").forEach(e=>e.textContent=T[e.dataset.k]);for(const[i,k]of[["#mute","mute"],["#cup","top"],["#lang","lang"],["#nick","nick"]])$(i).setAttribute("aria-label",T[k]);$("#nick").placeholder=T.nick;$("#dare").textContent=DARE?T.dare(DARE.toFixed(1)):"";$("#hold").textContent=T[holdKey];if(READY)$("#play").textContent=T.play}
 for(const k in L)$("#lang").add(new Option(L[k].name,k,false,k==LANG));$("#lang").onchange=e=>{LANG=e.target.value;T=L[LANG];store("lang",LANG);words();e.target.blur()};words();
 // ---------------------------------------------------------------- world top: four calls, the game works without it
-const LB={url:"",key:""},ON=/^http/.test(LB.url);document.body.classList.toggle("lb",ON);
+const LB={url:"https://touvwenyaoulqbcnwcjc.supabase.co",key:"sb_publishable_kahzN1c3Eld7euNe70BFhQ_4voy7TbH"},ON=/^http/.test(LB.url);document.body.classList.toggle("lb",ON);
 const rpc=(f,a={})=>{const c=new AbortController,h=setTimeout(()=>c.abort(),9000);return fetch(LB.url+"/rest/v1/rpc/"+f,{method:"POST",signal:c.signal,headers:{apikey:LB.key,"content-type":"application/json"},body:JSON.stringify(a)}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error(j&&j.message||r.status),{code:j&&j.message});return j}).finally(()=>clearTimeout(h))};
 const RUNID={id:null,p:null,ok:null,rank:0,n:0};
 function lbStart(){RUNID.n++;Object.assign(RUNID,{id:null,ok:null,rank:0});RUNID.p=ON?rpc("qn_start").then(x=>x).catch(()=>null):null}
